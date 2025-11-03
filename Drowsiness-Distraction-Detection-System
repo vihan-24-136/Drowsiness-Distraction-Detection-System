@@ -1,0 +1,48 @@
+README: Driver Drowsiness & Distraction Detection System
+Overview of the Project
+This project detects driver drowsiness and distraction in real time using computer vision. The system tracks facial landmarks identifying eye closure, yawning, or head movements, triggering an alarm to prevent accidents.
+Objectives
+- Detect drowsiness from Eye Aspect Ratio (EAR)
+- Yawning can be detected using MAR – Mouth Aspect Ratio
+- Detect distraction using head pose angles
+- Trigger real-time alerts and display system status on the Streamlit dashboard
+- Deploy on Streamlit Cloud
+Dataset & Preprocessing
+- Dataset of face images of drivers in various states
+Minimum 100 images used from each class
+- Images resized at 224x224 and normalized
+Applied augmentation: flip, brightness change, rotation
+- Train/Val/Test split = 70/15/15
+Model Development
+- Detection of facial landmarks was performed using MediaPipe & OpenCV
+EAR formula used to detect eye closure
+MAR formula used for yawning
+Distraction due to head pose estimation
+- Thresholds applied for determining driver status
+System Workflow
+1. Capture image/video
+2. Detect face landmarks
+3. Calculation of EAR, MAR, and head angles
+4. Compare with thresholds
+5. Trigger alerts and display status
+Streamlit Dashboard
+- Displays live driver status
+- Highlights unsafe states in red and safe state in green
+- Logs unsafe events
+- User friendly UI with live video feed
+Deployment Process
+1. Upload project code & model to GitHub
+2. Connect GitHub to Streamlit Cloud
+3. Deploy app and generate public link
+Project Files Included
+- detection.py: core logic
+- app.py (Streamlit UI)
+- model files
+- dataset folder
+- requirements.txt
+How to Run Locally
+1. Clone the repository
+2. Install requirements: pip install -r requirements.txt
+3. Run: streamlit run app.py
+Outcome
+The system detects drowsiness and distraction and issues real-time alert mechanisms to improve safe driving.
